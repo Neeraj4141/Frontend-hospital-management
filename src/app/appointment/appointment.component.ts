@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AppointmentService } from '../appointment.service';
 import { Appointment } from '../appointment';
 
@@ -7,12 +7,22 @@ import { Appointment } from '../appointment';
   templateUrl: './appointment.component.html',
   styleUrls: ['./appointment.component.css']
 })
-export class AppointmentComponent {
+export class AppointmentComponent implements OnInit {
+
   appointments: Appointment[] = [];
+
   constructor(private appointmentService: AppointmentService) { }
+
+  ngOnInit(): void {
+    this.getAppointments();
+  }
+
   getAppointments() {
-    this.appointmentService.getAppointments().subscribe(data => {
-      this.appointments = data;
-    })
+    this.appointmentService.getAppointments().subscribe({
+      next: (data) => {
+        console.log("Appointment Data:", data);
+        this.appointments = data;
+      }
+    });
   }
 }

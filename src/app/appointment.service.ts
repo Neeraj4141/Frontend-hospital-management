@@ -10,9 +10,13 @@ export class AppointmentService {
 
   constructor(private httpClient: HttpClient) { }
 
-  private baseUrl = 'http://localhost:8080/api/v2';
+  private baseUrl = 'http://localhost:8080/api/v2/appointments';
 
   getAppointments(): Observable<Appointment[]>{
     return this.httpClient.get<Appointment[]>(`${this.baseUrl}`);
+  }
+
+  createAppointment(appointment: Appointment): Observable<Object>{
+    return this.httpClient.post<Appointment>(`${this.baseUrl}`, appointment);
   }
 }

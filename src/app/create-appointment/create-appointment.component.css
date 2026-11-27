@@ -1,0 +1,48 @@
+/* Form Card */
+.card {
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Input Fields */
+.form-control {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.form-control:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.15);
+}
+
+/* Labels */
+.form-label {
+    margin-bottom: 8px;
+}
+
+/* Submit Button */
+.btn {
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #075985 !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+
+    .card-header {
+        padding: 20px !important;
+    }
+
+    .card-body {
+        padding: 20px !important;
+    }
+
+    h3 {
+        font-size: 22px;
+    }
+}
